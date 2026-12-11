@@ -2,16 +2,16 @@
 // All questions are original practice material.
 addTrack({
   id: "data-annotation",
-  title: "DataAnnotation: análisis de código",
-  description: "Leer código, buenas prácticas, casos límite y justificar cuál de dos respuestas de IA es mejor.",
+  title: "DataAnnotation: code analysis",
+  description: "Read code, spot best practices and edge cases, and justify which of two AI answers is better.",
   size: 8,
   questions: [
     {
       id: "da-01",
       type: "mc",
-      topic: "Buenas prácticas",
-      prompt: 'Un usuario pide: "Escribe una función que devuelva True si todos los números de una lista son positivos." ¿Qué solución sigue mejor las buenas prácticas de programación?',
-      code: `# Solución A
+      topic: "Best practices",
+      prompt: 'A user asks: "Write a function that returns True if every number in a list is positive." Which solution best follows programming best practices?',
+      code: `# Solution A
 function all_positive(list nums)
     if nums[0] > 0
         if nums[1] > 0
@@ -19,7 +19,7 @@ function all_positive(list nums)
                 return true
     return false
 
-# Solución B
+# Solution B
 function is_positive(number n)
     return n > 0
 
@@ -29,7 +29,7 @@ function all_positive(list nums)
             return false
     return true
 
-# Solución C
+# Solution C
 function all_positive(list nums)
     first = nums[0] > 0
     second = nums[1] > 0
@@ -37,15 +37,15 @@ function all_positive(list nums)
     if first and second and third
         return true
     return false`,
-      options: ["Solución A", "Solución B", "Solución C", "Las tres son igual de buenas"],
+      options: ["Solution A", "Solution B", "Solution C", "All three are equally good"],
       answer: 1,
-      explanation: "B funciona con listas de cualquier tamaño, no repite código y separa la comprobación en una función pequeña y reutilizable. A y C fijan los índices 0, 1 y 2: fallan si la lista tiene otro tamaño y repiten la misma lógica.",
+      explanation: "B works for lists of any length, does not repeat itself, and moves the check into a small reusable function. A and C hard-code indexes 0, 1 and 2, so they break on lists of any other length and repeat the same logic.",
     },
     {
       id: "da-02",
       type: "mc",
-      topic: "Leer código",
-      prompt: '¿Qué devuelve mystery("banana")?',
+      topic: "Reading code",
+      prompt: 'What does mystery("banana") return?',
       code: `def mystery(s):
     result = ""
     for ch in s:
@@ -54,56 +54,56 @@ function all_positive(list nums)
     return result`,
       options: ['"banana"', '"ban"', '"bn"', '"ananab"'],
       answer: 1,
-      explanation: "Añade cada letra solo la primera vez que aparece: b, a, n.",
+      explanation: "It adds each letter only the first time it appears: b, a, n.",
     },
     {
       id: "da-03",
       type: "mc",
-      topic: "Encontrar errores",
-      prompt: "¿Cuál es el problema principal de esta función?",
+      topic: "Finding bugs",
+      prompt: "What is the main problem with this function?",
       code: `def average(nums):
     total = 0
     for i in range(1, len(nums)):
         total += nums[i]
     return total / len(nums)`,
       options: [
-        "Debería usar // en vez de /",
-        "Se salta el primer elemento",
-        "Falla con un solo elemento",
-        "No tiene ningún problema",
+        "It should use // instead of /",
+        "It skips the first element",
+        "It fails with a single element",
+        "Nothing is wrong with it",
       ],
       answer: 1,
-      explanation: "range(1, len(nums)) empieza en 1, así que ignora nums[0] (error off-by-one). Debería ser range(len(nums)), o simplemente sum(nums).",
+      explanation: "range(1, len(nums)) starts at 1, so nums[0] is never added (an off-by-one bug). It should be range(len(nums)), or simply sum(nums).",
     },
     {
       id: "da-04",
       type: "mc",
-      topic: "Casos límite",
-      prompt: "Con average ya corregida (suma todos los elementos y divide entre len(nums)), ¿qué pasa con average([])?",
-      options: ["Devuelve 0", "Devuelve None", "Lanza ZeroDivisionError", "Devuelve una lista vacía"],
+      topic: "Edge cases",
+      prompt: "With average fixed (it sums every element and divides by len(nums)), what happens with average([])?",
+      options: ["Returns 0", "Returns None", "Raises ZeroDivisionError", "Returns an empty list"],
       answer: 2,
-      explanation: "len([]) es 0, así que divide entre cero. Una buena versión revisa if not nums: antes de dividir.",
+      explanation: "len([]) is 0, so it divides by zero. A good version checks if not nums: before dividing.",
     },
     {
       id: "da-05",
       type: "mc",
-      topic: "Trampas de Python",
-      prompt: "¿Qué se imprime?",
+      topic: "Python gotchas",
+      prompt: "What gets printed?",
       code: `def add_item(item, bag=[]):
     bag.append(item)
     return bag
 
 add_item("a")
 print(add_item("b"))`,
-      options: ["['b']", "['a', 'b']", "['a']", "Un error"],
+      options: ["['b']", "['a', 'b']", "['a']", "An error"],
       answer: 1,
-      explanation: "La lista por defecto se crea una sola vez y se comparte entre llamadas. La forma correcta es bag=None y crear la lista dentro.",
+      explanation: "The default list is created once and shared between calls. The right way is bag=None and creating the list inside the function.",
     },
     {
       id: "da-06",
       type: "mc",
-      topic: "Eficiencia",
-      prompt: "Las dos funciones dicen si una lista tiene elementos repetidos. ¿Qué afirmación es correcta?",
+      topic: "Efficiency",
+      prompt: "Both functions check whether a list has duplicates. Which statement is true?",
       code: `def has_dup_a(nums):
     for i in range(len(nums)):
         for j in range(i + 1, len(nums)):
@@ -114,86 +114,86 @@ print(add_item("b"))`,
 def has_dup_b(nums):
     return len(set(nums)) != len(nums)`,
       options: [
-        "A es O(n²) y B es O(n)",
-        "Las dos son O(n)",
-        "A es O(n) y B es O(n²)",
-        "B da resultados distintos a A",
+        "A is O(n²) and B is O(n)",
+        "Both are O(n)",
+        "A is O(n) and B is O(n²)",
+        "B gives different results than A",
       ],
       answer: 0,
-      explanation: "A compara cada par con dos bucles anidados: O(n²). B construye un set una vez: O(n) en promedio. Las dos dan el mismo resultado con números.",
+      explanation: "A compares every pair with two nested loops: O(n²). B builds a set once: O(n) on average. Both give the same result for numbers.",
     },
     {
       id: "da-07",
       type: "mc",
-      topic: "Seguir instrucciones",
-      prompt: 'El usuario pide: "Devuelve la lista ordenada de mayor a menor sin modificar la lista original." ¿Qué problema tiene esta respuesta?',
+      topic: "Following instructions",
+      prompt: 'The user asks: "Return the list sorted from largest to smallest without changing the original list." What is wrong with this answer?',
       code: `def sort_desc(nums):
     nums.sort(reverse=True)
     return nums`,
       options: [
-        "Ordena de menor a mayor",
-        "Modifica la lista original",
-        "No funciona con negativos",
-        "No tiene ningún problema",
+        "It sorts smallest to largest",
+        "It changes the original list",
+        "It fails with negative numbers",
+        "Nothing is wrong with it",
       ],
       answer: 1,
-      explanation: "list.sort() ordena en el sitio, así que cambia la lista del usuario. Lo correcto es return sorted(nums, reverse=True), que crea una lista nueva.",
+      explanation: "list.sort() sorts in place, so it changes the user's list. The right answer is return sorted(nums, reverse=True), which builds a new list.",
     },
     {
       id: "da-08",
       type: "mc",
-      topic: "Leer código",
-      prompt: "¿Qué valor tiene result?",
+      topic: "Reading code",
+      prompt: "What is the value of result?",
       code: `result = [x * 2 for x in range(5) if x % 2 == 0]`,
       options: ["[0, 4, 8]", "[2, 6]", "[0, 2, 4]", "[0, 4, 8, 12]"],
       answer: 0,
-      explanation: "range(5) da 0..4. Los pares son 0, 2 y 4, y al multiplicarlos por 2 quedan 0, 4 y 8.",
+      explanation: "range(5) gives 0 to 4. The even ones are 0, 2 and 4, and doubling them gives 0, 4 and 8.",
     },
     {
       id: "da-09",
       type: "mc",
-      topic: "Verificar hechos",
-      prompt: "Una respuesta de IA sobre Python hace cuatro afirmaciones. ¿Cuál es falsa?",
+      topic: "Fact-checking",
+      prompt: "An AI answer about Python makes four claims. Which one is false?",
       options: [
-        "Los diccionarios guardan el orden de inserción (3.7+)",
-        "Las tuplas se pueden modificar después de crearlas",
-        "Un set no guarda elementos repetidos",
-        "Los strings son inmutables",
+        "Dicts keep insertion order (3.7+)",
+        "Tuples can be changed after creation",
+        "A set never stores duplicates",
+        "Strings are immutable",
       ],
       answer: 1,
-      explanation: "Las tuplas son inmutables: no se pueden cambiar después de crearlas. Las otras tres afirmaciones son correctas.",
+      explanation: "Tuples are immutable: they cannot be changed after they are created. The other three claims are true.",
     },
     {
       id: "da-10",
       type: "mc",
-      topic: "Legibilidad",
-      prompt: "¿Qué cambio mejora más la legibilidad de esta función?",
+      topic: "Readability",
+      prompt: "Which change improves the readability of this function the most?",
       code: `def f(l):
     return [i for i in l if i % 2 == 0]`,
       options: [
-        "Usar nombres que digan qué hace",
-        "Cambiarla a un bucle while",
-        "Escribirla en una sola letra",
-        "Quitar la comprensión de lista",
+        "Use names that say what it does",
+        "Rewrite it with a while loop",
+        "Put it all on one line",
+        "Remove the list comprehension",
       ],
       answer: 0,
-      explanation: "f, l e i no dicen nada. Algo como def even_numbers(numbers): return [n for n in numbers if n % 2 == 0] se entiende sin comentarios. La comprensión de lista ya es clara.",
+      explanation: "f, l and i say nothing. Something like def even_numbers(numbers): return [n for n in numbers if n % 2 == 0] reads without comments. The list comprehension is already clear.",
     },
     {
       id: "da-11",
       type: "open",
-      topic: "Justificar",
-      prompt: 'Dos respuestas de IA resuelven "invierte un string en Python sin usar slicing". La respuesta X usa un bucle for. La respuesta Y usa s[::-1] y además explica muy bien el código. ¿Cuál es mejor y por qué? Escribe 2–3 frases con evidencia concreta.',
-      modelAnswer: "X es mejor. El usuario pidió explícitamente no usar slicing, e Y usa s[::-1], que es slicing, así que no sigue la instrucción aunque explique mejor. Seguir las instrucciones pesa más que la claridad. Un punto justo a favor de Y: su explicación es más clara.",
+      topic: "Justification",
+      prompt: 'Two AI answers solve "reverse a string in Python without using slicing". Answer X uses a for loop. Answer Y uses s[::-1] and explains the code very well. Which one is better and why? Write 2–3 sentences with concrete evidence.',
+      modelAnswer: "X is better. The user explicitly asked not to use slicing, and Y uses s[::-1], which is slicing, so it ignores the instruction even though its explanation is better. Following the instructions matters more than clarity. A fair point for Y: its explanation is clearer.",
     },
     {
       id: "da-12",
       type: "open",
-      topic: "Justificar",
-      prompt: 'El usuario pide "cuenta las vocales de un texto". La respuesta de IA es la de abajo. Califícala y explica en 2–3 frases qué está bien y qué falta.',
+      topic: "Justification",
+      prompt: 'The user asks "count the vowels in a text". The AI answer is below. Rate it and explain in 2–3 sentences what is good and what is missing.',
       code: `def count_vowels(text):
     return sum(1 for ch in text if ch in "aeiou")`,
-      modelAnswer: 'Es corta, legible y correcta con minúsculas, pero ignora las mayúsculas: count_vowels("HOLA") devuelve 0 en vez de 2. Se arregla recorriendo text.lower(). Tampoco cuenta vocales con tilde (á, é…), algo a mencionar si el texto puede estar en español.',
+      modelAnswer: 'It is short, readable and correct for lowercase text, but it ignores uppercase: count_vowels("HELLO") returns 0 instead of 2. Looping over text.lower() fixes it. It also misses accented vowels (á, é…), worth mentioning if the text can be in another language.',
     },
   ],
 });

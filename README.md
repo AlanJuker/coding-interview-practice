@@ -8,7 +8,7 @@ Live site: https://alanjuker.github.io/coding-interview-practice/
 
 | Track | What it practices |
 |-------|-------------------|
-| DataAnnotation: análisis de código | Reading code, best practices, edge cases, and justifying which of two AI answers is better |
+| DataAnnotation: code analysis | Reading code, best practices, edge cases, and justifying which of two AI answers is better |
 
 All questions are original practice material, not questions from any real assessment.
 
